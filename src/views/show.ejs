@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= book.title %></title>
+</head>
+<body>
+
+    <h1><%= book.title %></h1>
+
+    <p><strong>Autor:</strong> <%= book.author %></p>
+
+    <p><strong>Rok:</strong> <%= book.year || "Nie podano" %></p>
+
+    <p><strong>Opis:</strong> <%= book.description %></p>
+    <p>
+        <strong>Status:</strong>
+        <%= book.status === "available" ? "Dostępna" : "Wypożyczona" %>
+    </p>
+
+    <hr>
+
+    <a href="/books/<%= book._id %>/edit">Edytuj</a>
+
+    <form action="/books/<%= book._id %>/delete" method="POST">
+        <button type="submit">Usuń</button>
+    </form>
+
+    <hr>
+
+    <% if (book.status === "available") { %>
+
+        <h2>Wypożycz książkę</h2>
+
+        <form action="/books/<%= book._id %>/borrow" method="POST">
+
+            <label>Imię i nazwisko:</label>
+            <input type="text" name="borrower" required>
+
+            <br>
+
+            <button type="submit">Wypożycz książkę</button>
+
+        </form>
+
+    <% } else { %>
+
+        <h2>Zwrot książki</h2>
+
+        <form action="/books/<%= book._id %>/return" method="POST">
+
+            <button type="submit">Zwróć książkę</button>
+
+        </form>
+
+    <% } %>
+    
+<hr>
+
+<h2>Historia wypożyczeń</h2>
+
+<% if (history.length === 0) { %>
+
+    <p>Ta książka nie była jeszcze wypożyczana.</p>
+
+<% } else { %>
+
+    <% history.forEach(item => { %>
+
+        <div>
+            <hr>
+
+            <p>
+                <strong>Wypożyczający:</strong>
+                <%= item.borrower %>
+            </p>
+
+            <p>
+                <strong>Data wypożyczenia:</strong>
+                <%= new Date(item.borrowedAt).toLocaleString("pl-PL") %>
+            </p>
+
+            <p>
+                <strong>Data zwrotu:</strong>
+
+                <% if (item.returnedAt) { %>
+                    <%= new Date(item.returnedAt).toLocaleString("pl-PL") %>
+                <% } else { %>
+                    Nadal wypożyczona
+                <% } %>
+
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <%= item.returnedAt ? "Zwrócona" : "Wypożyczona" %>
+            </p>
+
+        </div>
+
+    <% }) %>
+
+<% } %>
+
+
+    <br>
+
+    <a href="/">Powrót do biblioteki</a>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteka</title>
+</head>
+<body>
+
+    <h1>Mini-biblioteka książek</h1>
+
+    <a href="/books/new">Dodaj książkę</a>
+
+    <h2>Lista książek</h2>
+
+    <form action="/" method="GET">
+
+        <label for="status">Filtruj według statusu:</label>
+
+        <select name="status" id="status">
+            <option value=""
+                <%= selectedStatus === "" ? "selected" : "" %>>
+                Wszystkie książki
+            </option>
+
+            <option value="available"
+                <%= selectedStatus === "available" ? "selected" : "" %>>
+                Dostępne
+            </option>
+
+            <option value="borrowed"
+                <%= selectedStatus === "borrowed" ? "selected" : "" %>>
+                Wypożyczone
+            </option>
+        </select>
+
+        <button type="submit">Filtruj</button>
+
+    </form>
+
+    <% if (books.length === 0) { %>
+
+        <p>Brak książek w bibliotece</p>
+
+    <% } %>
+
+    <% books.forEach(book => { %>
+
+        <h3><%= book.title %></h3>
+
+        <p>
+            Status:
+            <%= book.status === "available" ? "Dostępna" : "Wypożyczona" %>
+        </p>
+
+        <a href="/books/<%= book._id %>">Szczegóły</a>
+
+        <hr>
+
+    <% }) %>
+
+</body>
+</html>
